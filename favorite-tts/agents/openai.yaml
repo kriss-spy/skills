@@ -1,0 +1,12 @@
+interface:
+  display_name: "Favorite TTS"
+  short_description: "Fish Audio narration for creative projects"
+  default_prompt: "Use $favorite-tts to generate narration for this creative project."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fish-audio"
+      description: "Fish Audio speech generation and voice library"
+      transport: "streamable_http"
+      url: "https://api.fish.audio/mcp"
