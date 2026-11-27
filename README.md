@@ -16,3 +16,4 @@ npx skills add kriss-spy/skills
 | ---------------------------- | --------------------------------------------------------------------- |
 | `blog-writer`              | Core Obsidian operations, vault management, and note-taking workflows |
 | `pdf-to-semantic-markdown` | MCP server integration for Obsidian                                   |
+| `pixel-art-craft`          | Pixel-art drawing helpers, lint diagnostics, and zoomed-crop review   |
