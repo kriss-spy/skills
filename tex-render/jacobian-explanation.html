@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雅可比矩阵说明</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #dbe4f0;
+      --code-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.75;
+    }
+
+    main {
+      width: min(760px, 100%);
+      margin: 0 auto;
+    }
+
+    article {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(24px, 5vw, 44px);
+      box-shadow: 0 12px 36px rgba(30, 64, 175, 0.08);
+    }
+
+    h1, h2 { line-height: 1.3; }
+    h1 { margin-top: 0; font-size: clamp(1.55rem, 4vw, 2rem); }
+    h2 { margin-top: 2rem; font-size: 1.2rem; color: var(--accent); }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .formula {
+      margin: 20px 0;
+      padding: 18px 20px;
+      overflow-x: auto;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      text-align: center;
+      font-size: clamp(1.05rem, 3vw, 1.3rem);
+    }
+
+    .matrix {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      gap: 4px 22px;
+      position: relative;
+      margin: 0 10px;
+      padding: 4px 14px;
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .matrix::before,
+    .matrix::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      border-top: 2px solid var(--text);
+      border-bottom: 2px solid var(--text);
+    }
+
+    .matrix::before {
+      left: 0;
+      border-left: 2px solid var(--text);
+    }
+
+    .matrix::after {
+      right: 0;
+      border-right: 2px solid var(--text);
+    }
+
+    .matrix.small { font-size: 1rem; }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      line-height: 1.15;
+      margin: 0 2px;
+    }
+
+    .frac .top {
+      padding: 0 5px 2px;
+      border-bottom: 1px solid currentColor;
+    }
+
+    .frac .bottom { padding: 2px 5px 0; }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      background: #f8fafc;
+      color: var(--muted);
+    }
+
+    ul { padding-left: 1.4rem; }
+    li { margin: 7px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>这里的矩阵是什么？</h1>
+      <p class="lead">这里的矩阵叫做<strong>变量替换的雅可比矩阵</strong>。</p>
+
+      <h2>1. 变量替换</h2>
+      <p>题目作如下变量替换：</p>
+      <div class="formula">
+        u = x + y，&nbsp;&nbsp; v = y
+      </div>
+
+      <p>把 x、y 用 u、v 表示，可以得到：</p>
+      <div class="formula">
+        x = u − v，&nbsp;&nbsp; y = v
+      </div>
+
+      <h2>2. 雅可比矩阵</h2>
+      <p>x、y 关于 u、v 的雅可比矩阵为：</p>
+      <div class="formula">
+        <span class="matrix small">
+          <span>∂x/∂u</span><span>∂x/∂v</span>
+          <span>∂y/∂u</span><span>∂y/∂v</span>
+        </span>
+        <span>=</span>
+        <span class="matrix">
+          <span>1</span><span>−1</span>
+          <span>0</span><span>1</span>
+        </span>
+      </div>
+
+      <p>各个偏导数分别是：</p>
+      <ul>
+        <li>∂x/∂u = 1</li>
+        <li>∂x/∂v = −1</li>
+        <li>∂y/∂u = 0</li>
+        <li>∂y/∂v = 1</li>
+      </ul>
+
+      <h2>3. 行列式 J</h2>
+      <p>书中的 J 指的是这个雅可比矩阵的行列式：</p>
+      <div class="formula">
+        J = (1 × 1) − (−1 × 0) = 1
+      </div>
+
+      <h2>4. 对二重积分的影响</h2>
+      <p>二重积分中的面积元素需要乘以雅可比行列式的绝对值：</p>
+      <div class="formula">
+        dx&nbsp;dy = |J|&nbsp;du&nbsp;dv = du&nbsp;dv
+      </div>
+
+      <div class="note">
+        <strong>总结：</strong>方括号中的内容是雅可比矩阵；J 是这个矩阵的行列式；二重积分中使用的是 |J|。
+      </div>
+    </article>
+  </main>
+</body>
+</html>

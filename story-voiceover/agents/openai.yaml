@@ -1,0 +1,11 @@
+interface:
+  display_name: "Story Voiceover"
+  short_description: "Dub game stories with Fish Audio and Kdenlive"
+  default_prompt: "Use $story-voiceover to make a game-story video or replacement PV/CM dub with clean source footage, selected character voices, and an editable Kdenlive project."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "fish-audio"
+      description: "Fish Audio voice selection and speech generation"
+      transport: "streamable_http"
+      url: "https://api.fish.audio/mcp"

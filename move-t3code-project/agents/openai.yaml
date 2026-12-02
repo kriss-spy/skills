@@ -1,0 +1,4 @@
+interface:
+  display_name: "Move T3 Code project"
+  short_description: "Move project folders and preserve T3 Code history"
+  default_prompt: "Use $move-t3code-project to move my project folder and update its existing T3 Code registration safely."

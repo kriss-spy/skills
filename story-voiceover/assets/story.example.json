@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Game story voiceover",
+  "story_id": "replace-with-verified-scenario-id",
+  "screen_language": "en",
+  "voice_language": "ja",
+  "voiced_characters": ["Character"],
+  "fps": 30,
+  "source": {"path": "sources/recording.mp4", "url": "", "fps": 30, "crop": null},
+  "music": null,
+  "output_dir": "build/global-youtube",
+  "coverage": {"expected_ids": ["title", "line-1"], "excluded": {}},
+  "cues": [
+    {"id": "title", "script_ids": ["title"], "speaker": "", "text": "物語", "screen_text": "Story", "source_in": 0, "source_out": 60, "frames": 60, "voice": null},
+    {"id": "line-1", "script_ids": ["line-1"], "speaker": "Character", "text": "先生、こんにちは。", "screen_text": "Hello, Sensei.", "source_in": 60, "source_out": 150, "frames": 120,
+      "voice": {"path": "audio/line-1-master.wav", "in": 0, "out": 3.5, "gain_db": 0, "offset": 0}}
+  ]
+}

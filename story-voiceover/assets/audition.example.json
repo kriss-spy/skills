@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "project_id": "replace-with-stable-project-id",
+  "title": "Character voice auditions",
+  "current_edit": "V001",
+  "perceptual_review": "pending",
+  "status_guide": "audition-status.md",
+  "pronunciation_tests": [
+    {"voice_id": "verified-provider-voice-id", "model": "verified-live-model", "language": "zh", "configuration": {"direction": "standard Mandarin"}, "pilot_take_id": "character-01-A", "repair_attempts": 0, "review": "pending listening", "issues": []}
+  ],
+  "pronunciation_glossary": [
+    {"canonical": "幼犬号", "language": "zh", "tts_spellings_tested": [], "outcome": "unproven; include in representative pilot when relevant"}
+  ],
+  "lines": [
+    {"id": "character-01", "character": "Verified character", "text": "Canonical target-language script", "issues": [],
+     "references": {
+       "isolated": {"path": "audio/reference/character-01-jp-vocals.wav", "provenance": "Verified source URL and interval; separator/model/settings; residual artifacts possible"},
+       "mix": {"path": "audio/reference/character-01-jp-mix.wav", "provenance": "Same source interval, original mix"}
+     },
+     "takes": [
+       {"id": "character-01-A", "label": "A", "kind": "candidate", "style": "Natural conversational pilot",
+        "tts_text": "TTS prompt spelling, separate from canonical text", "voice_id": "verified-provider-voice-id", "model": "verified-live-model", "language": "zh",
+        "request_file": "requests/character-01-A.json", "result_file": "results/character-01-A.json", "state": "planned", "review": "pending listening", "issues": []}
+     ]}
+  ],
+  "choices": {}
+}
